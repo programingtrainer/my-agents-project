@@ -28,6 +28,18 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(10px); }
+        }
+        .page-exit {
+            animation: fadeOut 0.4s ease-in-out forwards;
         }
         .register-container {
             background-color: var(--card-bg);
@@ -37,6 +49,10 @@
             width: 100%;
             max-width: 420px;
             border: 1px solid var(--border-color);
+            transition: transform 0.3s ease;
+        }
+        .register-container:hover {
+            transform: translateY(-2px);
         }
         .register-header {
             text-align: center;
@@ -77,7 +93,7 @@
             border-radius: 0.5rem;
             font-size: 1rem;
             outline: none;
-            transition: border-color 0.2s;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
         .form-control:focus {
             border-color: var(--primary-color);
@@ -93,11 +109,14 @@
             font-size: 1rem;
             font-weight: 600;
             cursor: pointer;
-            transition: background-color 0.2s;
+            transition: background-color 0.2s, transform 0.1s;
             margin-top: 1rem;
         }
         .btn-submit:hover {
             background-color: var(--primary-hover);
+        }
+        .btn-submit:active {
+            transform: scale(0.98);
         }
         .register-footer {
             text-align: center;
@@ -116,12 +135,12 @@
     </style>
 </head>
 <body>
-    <div class="register-container">
+    <div class="register-container" id="cardContainer">
         <div class="register-header">
             <h1>إنشاء حساب جديد</h1>
             <p>أدخل بياناتك لإنشاء حسابك والبدء معنا</p>
         </div>
-        <form action="dashboard.html" method="GET">
+        <form id="registerForm" action="dashboard.html" method="GET">
             <div class="form-group">
                 <label for="fullname">الاسم الكامل</label>
                 <div class="input-icon-wrapper">
@@ -149,5 +168,14 @@
             لديك حساب بالفعل؟ <a href="index.html">تسجيل الدخول</a>
         </div>
     </div>
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.body.classList.add('page-exit');
+            setTimeout(function() {
+                window.location.href = 'dashboard.html';
+            }, 400);
+        });
+    </script>
 </body>
 </html>

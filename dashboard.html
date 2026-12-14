@@ -9,7 +9,6 @@
         :root {
             --primary-color: #4f46e5;
             --bg-color: #f8fafc;
-            --sidebar-bg: #ffffff;
             --card-bg: #ffffff;
             --text-color: #1e293b;
             --text-muted: #64748b;
@@ -25,139 +24,76 @@
             background-color: var(--bg-color);
             color: var(--text-color);
             display: flex;
+            justify-content: center;
+            align-items: center;
             min-height: 100vh;
+            animation: fadeIn 0.5s ease-in-out;
         }
-        .sidebar {
-            width: 260px;
-            background-color: var(--sidebar-bg);
-            border-left: 1px solid var(--border-color);
-            display: flex;
-            flex-direction: column;
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        .sidebar-header {
-            padding: 1.5rem;
-            font-size: 1.25rem;
-            font-weight: bold;
-            color: var(--primary-color);
-            border-bottom: 1px solid var(--border-color);
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(-10px); }
+        }
+        .page-exit {
+            animation: fadeOut 0.4s ease-in-out forwards;
+        }
+        .dashboard-container {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid var(--border-color);
             text-align: center;
         }
-        .sidebar-menu {
-            list-style: none;
-            padding: 1rem 0;
-        }
-        .sidebar-menu li a {
-            display: flex;
-            align-items: center;
-            padding: 0.75rem 1.5rem;
+        .dashboard-header h1 {
+            font-size: 1.75rem;
             color: var(--text-color);
-            text-decoration: none;
-            transition: background-color 0.2s, color 0.2s;
-            gap: 0.75rem;
+            margin-bottom: 0.5rem;
         }
-        .sidebar-menu li a:hover,
-        .sidebar-menu li.active a {
-            background-color: #eef2ff;
-            color: var(--primary-color);
-        }
-        .main-content {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-        .topbar {
-            background-color: var(--card-bg);
-            padding: 1rem 2rem;
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .user-profile {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-weight: 500;
-        }
-        .dashboard-body {
-            padding: 2rem;
-        }
-        .welcome-box {
-            background-color: var(--card-bg);
-            padding: 2rem;
-            border-radius: 0.75rem;
-            border: 1px solid var(--border-color);
+        .dashboard-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
             margin-bottom: 2rem;
         }
-        .welcome-box h1 {
-            margin-bottom: 0.5rem;
-            font-size: 1.5rem;
+        .btn-logout {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s;
         }
-        .welcome-box p {
-            color: var(--text-muted);
-        }
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.5rem;
-        }
-        .stat-card {
-            background-color: var(--card-bg);
-            padding: 1.5rem;
-            border-radius: 0.75rem;
-            border: 1px solid var(--border-color);
-        }
-        .stat-card h3 {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-bottom: 0.5rem;
-        }
-        .stat-card .number {
-            font-size: 1.75rem;
-            font-weight: bold;
-            color: var(--primary-color);
+        .btn-logout:hover {
+            background-color: #dc2626;
         }
     </style>
 </head>
 <body>
-    <div class="sidebar">
-        <div class="sidebar-header">
-            <i class="fas fa-cube"></i> لوحة التحكم
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>أهلاً بك في لوحة التحكم!</h1>
+            <p>تم تسجيل دخولك بنجاح وجاري إعداد حسابك.</p>
         </div>
-        <ul class="sidebar-menu">
-            <li class="active"><a href="dashboard.html"><i class="fas fa-home"></i> الرئيسية</a></li>
-            <li><a href="#"><i class="fas fa-users"></i> المستخدمين</a></li>
-            <li><a href="#"><i class="fas fa-cog"></i> الإعدادات</a></li>
-            <li><input type="submit" value="تسجيل الخروج" style="display:none;"><a href="index.html"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a></li>
-        </ul>
+        <a href="register.html" class="btn-logout" id="logoutBtn">تسجيل الخروج</a>
     </div>
-    <div class="main-content">
-        <div class="topbar">
-            <h2>نظرة عامة</h2>
-            <div class="user-profile">
-                <i class="fas fa-user-circle fa-lg"></i> مرحباً بك، المستخدم
-            </div>
-        </div>
-        <div class="dashboard-body">
-            <div class="welcome-box">
-                <h1>أهلاً بك مجدداً في لوحة التحكم!</h1>
-                <p>تم إعداد وتجهيز النظام بنجاح وجاهز للاستخدام والتطوير المستمر.</p>
-            </div>
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <h3>إجمالي الزيارات</h3>
-                    <div class="number">1,245</div>
-                </div>
-                <div class="stat-card">
-                    <h3>المستخدمين النشطين</h3>
-                    <div class="number">328</div>
-                </div>
-                <div class="stat-card">
-                    <h3>الطلبات الجديدة</h3>
-                    <div class="number">42</div>
-                </div>
-            </div>
-        </div>
-    </div>
+    <script>
+        document.getElementById('logoutBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.body.classList.add('page-exit');
+            setTimeout(function() {
+                window.location.href = 'register.html';
+            }, 400);
+        });
+    </script>
 </body>
 </html>
